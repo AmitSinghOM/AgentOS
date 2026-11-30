@@ -25,8 +25,7 @@ from dagentos.core.models import (
     Principal,
     Provenance,
 )
-
-CURRENT_SCHEMA_VERSION = 1
+from dagentos.core.upcast import CURRENT_SCHEMA_VERSION, upcast
 
 
 def _now() -> datetime:
@@ -298,8 +297,6 @@ EventTypeName = Literal[
 def from_record(record: dict[str, Any]) -> Event:
     """Rebuild a typed event from a persisted record, upcasting older versions first.
     Unknown event types are an error: silently dropping them would corrupt the fold."""
-    from dagentos.core.upcast import upcast  # local import keeps module graph acyclic
-
     record = upcast(dict(record))
     event_type = record.pop("event_type")
     cls = EVENT_TYPES.get(event_type)
