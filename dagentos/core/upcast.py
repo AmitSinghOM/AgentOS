@@ -16,7 +16,9 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from dagentos.core.events import CURRENT_SCHEMA_VERSION
+# The schema version this build writes and reads. Defined here (not in events.py) so
+# the dependency runs one way: events imports upcast, upcast imports nothing in core.
+CURRENT_SCHEMA_VERSION = 1
 
 Upcaster = Callable[[dict[str, Any]], dict[str, Any]]
 

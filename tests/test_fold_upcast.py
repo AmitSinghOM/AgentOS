@@ -111,3 +111,19 @@ def test_upcaster_registry_applies_chain(monkeypatch):
     assert out["schema_version"] == 2 and "principal" in out
     with pytest.raises(ValueError, match="duplicate upcaster"):
         upcast_mod.upcaster("run.started", from_version=1)(_v1_to_v2)
+
+
+def test_upcast_does_not_import_events():
+    """events imports upcast; upcast must not import events back, or the two modules form
+    an import cycle that only a function-local import was hiding. Checked in a fresh
+    interpreter so modules other tests already loaded cannot mask the import."""
+    import subprocess
+    import sys
+
+    probe = ("import sys, dagentos.core.upcast; "
+             "print('dagentos.core.events' in sys.modules)")
+    out = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True,
+                         check=True).stdout.strip()
+    assert out == "False", "dagentos.core.upcast pulled in dagentos.core.events"
+    from dagentos.core import events
+    assert events.CURRENT_SCHEMA_VERSION is upcast_mod.CURRENT_SCHEMA_VERSION
