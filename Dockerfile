@@ -10,7 +10,7 @@
 #   docker build -t agentos:local .
 
 # python:3.12-slim — digest resolved 2026-09-20 from Docker Hub (multi-arch index)
-FROM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b AS build
+FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS build
 WORKDIR /wheels
 COPY dist/ ./dist/
 COPY deploy/constraints.txt ./constraints.txt
@@ -29,7 +29,7 @@ RUN python -m venv /opt/agentos \
  && /opt/agentos/bin/pip check \
  && /opt/agentos/bin/agentos --help > /dev/null
 
-FROM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
 LABEL org.opencontainers.image.source="https://github.com/AmitSinghOM/AgentOS" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.description="AgentOS: durable, observable, human-in-the-loop LLM agent workflows"
